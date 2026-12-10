@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2º B — SESI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --fundo-claro: #fdf7f8;
+      --superficie: #ffffff;
+      --superficie-alt: #f7eaed;
+      --bordo-escuro: #4a0e1d;
+      --bordo-principal: #7a1830;
+      --bordo-vibrante: #a82243;
+      --texto-principal: #240910;
+      --texto-secundario: #5e3842;
+      --borda: #e3c5cc;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--fundo-claro);
+      color: var(--texto-principal);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.55;
+    }
+
+    header {
+      background: linear-gradient(135deg, #fff5f7 0%, #f3dce2 100%);
+      border-bottom: 3px solid var(--bordo-principal);
+      padding: 2.8rem 1.5rem;
+      text-align: center;
+    }
+
+    .selo {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #ffffff;
+      background-color: var(--bordo-principal);
+      padding: 0.35rem 1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 800;
+      color: var(--bordo-escuro);
+      letter-spacing: 0.05em;
+    }
+
+    .subtitulo {
+      color: var(--texto-secundario);
+      max-width: 560px;
+      margin: 0.7rem auto 0;
+      font-size: 1rem;
+    }
+
+    main {
+      max-width: 1050px;
+      margin: 2.5rem auto;
+      padding: 0 1.5rem;
+      display: grid;
+      gap: 2rem;
+    }
+
+    .painel-modos {
+      background-color: var(--superficie);
+      border: 1px solid var(--borda);
+      border-top: 4px solid var(--bordo-principal);
+      padding: 1.8rem;
+      box-shadow: 0 6px 18px rgba(74, 14, 29, 0.06);
+    }
+
+    .topo-modos {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .topo-modos h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.3rem;
+      color: var(--bordo-escuro);
+    }
+
+    .botoes-modo {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .btn-modo {
+      background-color: var(--superficie-alt);
+      color: var(--bordo-escuro);
+      border: 1px solid var(--borda);
+      padding: 0.55rem 1rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-modo:hover,
+    .btn-modo.ativo {
+      background-color: var(--bordo-principal);
+      color: #ffffff;
+      border-color: var(--bordo-principal);
+    }
+
+    .conteudo-modo {
+      background-color: var(--superficie-alt);
+      border-left: 4px solid var(--bordo-vibrante);
+      padding: 1.2rem 1.4rem;
+      transition: opacity 0.2s ease;
+    }
+
+    .conteudo-modo h3 {
+      font-size: 1.05rem;
+      color: var(--bordo-principal);
+      margin-bottom: 0.4rem;
+    }
+
+    .conteudo-modo p {
+      color: var(--texto-principal);
+      font-size: 0.95rem;
+    }
+
+    .grid-turma {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .card-turma {
+      background-color: var(--superficie);
+      border: 1px solid var(--borda);
+      padding: 1.6rem;
+      box-shadow: 0 4px 12px rgba(74, 14, 29, 0.05);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card-turma:hover {
+      transform: translateY(-3px);
+      border-color: var(--bordo-vibrante);
+    }
+
+    .card-turma h3 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--bordo-principal);
+      margin-bottom: 0.6rem;
+    }
+
+    .card-turma p {
+      color: var(--texto-secundario);
+      font-size: 0.93rem;
+    }
+
+    /* Seção Integrantes da Sala */
+    .secao-integrantes {
+      background-color: var(--superficie);
+      border: 1px solid var(--borda);
+      border-top: 4px solid var(--bordo-principal);
+      padding: 1.8rem;
+      box-shadow: 0 6px 18px rgba(74, 14, 29, 0.06);
+    }
+
+    .topo-integrantes {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.3rem;
+    }
+
+    .topo-integrantes h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.3rem;
+      color: var(--bordo-escuro);
+    }
+
+    .contador-alunos {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--bordo-principal);
+      background-color: var(--superficie-alt);
+      border: 1px solid var(--borda);
+      padding: 0.3rem 0.75rem;
+      margin-left: 0.5rem;
+      vertical-align: middle;
+    }
+
+    .busca-aluno {
+      padding: 0.65rem 1rem;
+      border: 1px solid var(--borda);
+      background-color: var(--fundo-claro);
+      color: var(--texto-principal);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      min-width: 240px;
+    }
+
+    .busca-aluno:focus {
+      outline: 2px solid var(--bordo-vibrante);
+      border-color: transparent;
+    }
+
+    .grid-alunos {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .aluno-card {
+      background-color: var(--superficie-alt);
+      border-left: 3px solid var(--bordo-principal);
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .aluno-card:hover {
+      background-color: #f2dce1;
+      transform: translateX(2px);
+    }
+
+    .aluno-card.criadora {
+      background-color: #f4dde3;
+      border: 1px solid var(--bordo-vibrante);
+      border-left: 4px solid var(--bordo-escuro);
+    }
+
+    .numero-chamada {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #ffffff;
+      background-color: var(--bordo-principal);
+      min-width: 26px;
+      height: 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .info-aluno {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .nome-aluno {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--texto-principal);
+    }
+
+    .tag-criadora {
+      display: inline-block;
+      width: fit-content;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #ffffff;
+      background-color: var(--bordo-escuro);
+      padding: 0.12rem 0.45rem;
+    }
+
+    /* Mural Interativo */
+    .mural-turma {
+      background-color: var(--superficie);
+      border: 1px solid var(--borda);
+      padding: 1.8rem;
+      box-shadow: 0 6px 18px rgba(74, 14, 29, 0.06);
+    }
+
+    .mural-turma h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.25rem;
+      color: var(--bordo-escuro);
+      margin-bottom: 0.4rem;
+    }
+
+    .mural-turma > p {
+      color: var(--texto-secundario);
+      font-size: 0.92rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .form-recado {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-bottom: 1.3rem;
+    }
+
+    .form-recado input {
+      flex: 1;
+      min-width: 220px;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--borda);
+      background-color: var(--fundo-claro);
+      color: var(--texto-principal);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.93rem;
+    }
+
+    .form-recado input:focus {
+      outline: 2px solid var(--bordo-vibrante);
+      border-color: transparent;
+    }
+
+    .btn-enviar {
+      background-color: var(--bordo-principal);
+      color: #ffffff;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-enviar:hover {
+      background-color: var(--bordo-vibrante);
+    }
+
+    .lista-recados {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .recado-item {
+      background-color: var(--superficie-alt);
+      border-left: 3px solid var(--bordo-principal);
+      padding: 0.85rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.92rem;
+    }
+
+    .btn-curtir {
+      background-color: var(--superficie);
+      color: var(--bordo-principal);
+      border: 1px solid var(--borda);
+      padding: 0.35rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-curtir:hover {
+      background-color: var(--bordo-principal);
+      color: #ffffff;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      border-top: 1px solid var(--borda);
+      color: var(--texto-secundario);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <span class="selo">SESI // 2º B</span>
+    <h1>Turma 2º B</h1>
+    <p class="subtitulo">Página da sala com o jeito da turma, divisão de grupos, lista completa da sala e avisos da semana.</p>
+  </header>
+
+  <main>
+    <section class="painel-modos">
+      <div class="topo-modos">
+        <h2>Na Prática</h2>
+        <div class="botoes-modo">
+          <button class="btn-modo ativo" onclick="mudarModo('turma', this)">A Turma</button>
+          <button class="btn-modo" onclick="mudarModo('grupos', this)">Em Grupo</button>
+          <button class="btn-modo" onclick="mudarModo('prazos', this)">Entregas</button>
+        </div>
+      </div>
+      <div class="conteudo-modo" id="box-modo">
+        <h3>Como Funciona</h3>
+        <p>O 2º B junta as carteiras, divide o que cada um sabe fazer melhor — código, design ou pesquisa — e resolve os trabalhos do SESI sem enrolação.</p>
+      </div>
+    </section>
+
+    <section class="grid-turma">
+      <article class="card-turma">
+        <h3>Trabalho em Grupo</h3>
+        <p>Cada um pega uma parte do projeto, testa no próprio computador e depois junta tudo para apresentar.</p>
+      </article>
+
+      <article class="card-turma">
+        <h3>Clima da Sala</h3>
+        <p>Tem conversa entre uma atividade e outra, mas na hora de entregar a turma fecha o foco e resolve.</p>
+      </article>
+
+      <article class="card-turma">
+        <h3>Dia a Dia</h3>
+        <p>Troca rápida de ideia entre os grupos, correção de última hora quando algo quebra e entrega feita no prazo.</p>
+      </article>
+    </section>
+
+    <!-- Lista Completa da Turma -->
+    <section class="secao-integrantes">
+      <div class="topo-integrantes">
+        <h2>Integrantes da Sala <span class="contador-alunos" id="contador-alunos">34</span></h2>
+        <input type="text" class="busca-aluno" id="busca-aluno" placeholder="Buscar colega na lista..." oninput="filtrarAlunos()">
+      </div>
+      <div class="grid-alunos" id="grid-alunos"></div>
+    </section>
+
+    <section class="mural-turma">
+      <h2>Mural do 2º B</h2>
+      <p>Adicione um aviso ou lembrete rápido para a sala:</p>
+
+      <form class="form-recado" onsubmit="adicionarRecado(event)">
+        <input type="text" id="input-recado" placeholder="Escreva aqui..." required>
+        <button type="submit" class="btn-enviar">Postar</button>
+      </form>
+
+      <div class="lista-recados" id="lista-recados"></div>
+    </section>
+  </main>
+
+  <footer>
+    2º B // SESI — Criado por Ticiane Cheva
+  </footer>
+
+  <script>
+    const alunos = [
+      "Alexandre Gabriel Pacheco Borges",
+      "Gaby",
+      "Luisa",
+      "Mirela",
+      "Helo Andrade",
+      "Arthur Antonio Perussolo dos Santos",
+      "Julia Bonato",
+      "Endrio Cardozzo",
+      "Luisa Carloto",
+      "Felipe Ceciliano",
+      "Fabio Fecher Dos Martires",
+      "Lucas Gabriel",
+      "Ester Gabriela da Silva",
+      "Iara Garrett",
+      "Gabriely Garvao",
+      "Leticia Kuchaki",
+      "Vitor Loffler",
+      "Iara Maria",
+      "Caio Matos",
+      "Enzo Maurício",
+      "Gustavo Mayer Bach",
+      "Lucas Mello",
+      "Kaio Mocellin",
+      "Daniel Nunes",
+      "Leonardo Paizani",
+      "Paula Pereira Corá",
+      "Mateus Perin",
+      "Giulia Portella Veiga",
+      "Davi Robes",
+      "Beatriz Suntak Ferreira",
+      "Guilherme Timoteo da Silva",
+      "Nikolas Vkz",
+      "Luiz Felipe Zampier",
+      "Ticiane Cheva"
+    ];
+
+    function renderizarAlunos(listaFiltrada = alunos) {
+      const grid = document.getElementById("grid-alunos");
+      const contador = document.getElementById("contador-alunos");
+      grid.innerHTML = "";
+      contador.textContent = listaFiltrada.length;
+
+      listaFiltrada.forEach((nome) => {
+        const numeroOriginal = alunos.indexOf(nome) + 1;
+        const ehCriadora = nome === "Ticiane Cheva";
+        const card = document.createElement("div");
+        card.className = ehCriadora ? "aluno-card criadora" : "aluno-card";
+        card.innerHTML = `
+          <span class="numero-chamada">${String(numeroOriginal).padStart(2, "0")}</span>
+          <div class="info-aluno">
+            <span class="nome-aluno">${nome}</span>
+            ${ehCriadora ? '<span class="tag-criadora">Criadora do Site</span>' : ""}
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function filtrarAlunos() {
+      const termo = document.getElementById("busca-aluno").value.toLowerCase().trim();
+      const filtrados = alunos.filter(nome => nome.toLowerCase().includes(termo));
+      renderizarAlunos(filtrados);
+    }
+
+    const modos = {
+      turma: {
+        titulo: "Como Funciona",
+        texto: "O 2º B junta as carteiras, divide o que cada um sabe fazer melhor — código, design ou pesquisa — e resolve os trabalhos do SESI sem enrolação."
+      },
+      grupos: {
+        titulo: "Equipes na Sala",
+        texto: "Quando algum código dá erro ou falta ajustar o layout, os grupos trocam ideia na hora para destravar."
+      },
+      prazos: {
+        titulo: "Na Hora da Entrega",
+        texto: "Revisão final nos arquivos, conferência no navegador e apresentação direta para a turma."
+      }
+    };
+
+    function mudarModo(chave, botao) {
+      document.querySelectorAll(".btn-modo").forEach(btn => btn.classList.remove("ativo"));
+      botao.classList.add("ativo");
+
+      const box = document.getElementById("box-modo");
+      box.style.opacity = "0.4";
+      setTimeout(() => {
+        box.innerHTML = `<h3>${modos[chave].titulo}</h3><p>${modos[chave].texto}</p>`;
+        box.style.opacity = "1";
+      }, 120);
+    }
+
+    const recadosIniciais = [
+      { texto: "Testar o site no navegador antes da apresentação.", votos: 3 },
+      { texto: "Conferir quem vai apresentar cada parte do grupo.", votos: 2 }
+    ];
+
+    let recados = JSON.parse(localStorage.getItem("mural_2b_direto")) || recadosIniciais;
+
+    function renderizarRecados() {
+      const lista = document.getElementById("lista-recados");
+      lista.innerHTML = "";
+      recados.forEach((item, index) => {
+        const div = document.createElement("div");
+        div.className = "recado-item";
+        div.innerHTML = `
+          <span>${item.texto}</span>
+          <button class="btn-curtir" onclick="curtirRecado(${index})">+1 (${item.votos})</button>
+        `;
+        lista.appendChild(div);
+      });
+    }
+
+    function adicionarRecado(event) {
+      event.preventDefault();
+      const input = document.getElementById("input-recado");
+      const texto = input.value.trim();
+      if (!texto) return;
+
+      recados.unshift({ texto, votos: 1 });
+      localStorage.setItem("mural_2b_direto", JSON.stringify(recados));
+      input.value = "";
+      renderizarRecados();
+    }
+
+    function curtirRecado(index) {
+      recados[index].votos += 1;
+      localStorage.setItem("mural_2b_direto", JSON.stringify(recados));
+      renderizarRecados();
+    }
+
+    renderizarAlunos();
+    renderizarRecados();
+  </script>
+
+</body>
+</html>
